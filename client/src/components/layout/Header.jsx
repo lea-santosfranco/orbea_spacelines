@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
-import { Heart, LogOut, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, LayoutDashboard, LogOut, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { useAuth } from '../../context/useAuth.js';
 import { useCart } from '../../context/useCart.js';
@@ -63,7 +63,15 @@ function Header() {
     ? { to: '/compte', label: `Mon compte (${user.firstName})` }
     : { to: '/connexion', label: 'Se connecter' };
 
-  const mobileLinks = [...mainLinks, { to: '/compte/favoris', label: 'Mes favoris' }, accountLink];
+  const isAdmin = user?.role === 'ADMIN';
+  const adminLink = { to: '/admin', label: 'Administration' };
+
+  const mobileLinks = [
+    ...mainLinks,
+    { to: '/compte/favoris', label: 'Mes favoris' },
+    accountLink,
+    ...(isAdmin ? [adminLink] : []),
+  ];
 
   async function handleLogout() {
     closeMenu();
@@ -102,6 +110,16 @@ function Header() {
           >
             <User aria-hidden="true" strokeWidth={1.5} className="size-5" />
           </Link>
+          {isAdmin && (
+            <Link
+              to={adminLink.to}
+              aria-label={adminLink.label}
+              title={adminLink.label}
+              className={`hidden lg:flex ${iconButtonClass}`}
+            >
+              <LayoutDashboard aria-hidden="true" strokeWidth={1.5} className="size-5" />
+            </Link>
+          )}
           {user && (
             <button
               type="button"

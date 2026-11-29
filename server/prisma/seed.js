@@ -95,7 +95,7 @@ const trips = [
     slug: 'croisiere-phobos',
     durationDays: 240,
     description:
-      'Une croisière en orbite martienne avec escale sur Phobos, la plus grande lune de Mars. Toutes les places sont réservées.',
+      'Une croisière en orbite martienne avec escale sur Phobos, la plus grande lune de Mars.',
     variants: tripVariants(600000, ['2027-09-10'], { soldOut: true }),
   },
 ];

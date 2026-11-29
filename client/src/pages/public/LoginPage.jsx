@@ -6,9 +6,11 @@ import { useAuth } from '../../context/useAuth.js';
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aube';
 const submitClass = `mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-aube px-6 font-bold text-abysse motion-safe:transition hover:bg-aube-survol disabled:cursor-wait disabled:opacity-60 ${focusRing}`;
 
-// N'accepte que des chemins internes au site, pour éviter une redirection vers un site malveillant
-function safeRedirect(value) {
-  return value && value.startsWith('/') && !value.startsWith('//') ? value : '/compte';
+// N'accepte que des chemins internes au site, pour éviter une redirection vers un site malveillant.
+// Sans page demandée, l'administrateur arrive sur le tableau de bord et le client sur son espace.
+function safeRedirect(value, role) {
+  if (value && value.startsWith('/') && !value.startsWith('//')) return value;
+  return role === 'ADMIN' ? '/admin' : '/compte';
 }
 
 // Transforme les erreurs de validation de l'API en { champ: message } (premier message de chaque champ)
@@ -156,7 +158,7 @@ function RegisterForm() {
 function LoginPage() {
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
-  const redirect = safeRedirect(searchParams.get('redirect'));
+  const redirect = safeRedirect(searchParams.get('redirect'), user?.role);
 
   // Connecté (déjà, ou juste après la connexion / l'inscription) : on part vers la page demandée
   if (user) return <Navigate to={redirect} replace />;
