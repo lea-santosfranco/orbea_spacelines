@@ -114,14 +114,14 @@ const goodies = [
     category: 'vetements',
     name: 'Sweat Horizon',
     slug: 'sweat-horizon',
-    description: 'Sweat à capuche bleu en molleton doux, avec poche kangourou et cordons de serrage.',
+    description: "Sweat à capuche bleu nuit, imprimé de la courbe lumineuse d'une planète.",
     variants: SIZES.map((size) => ({ size, priceCents: euros(59), stock: 15 })),
   },
   {
     category: 'accessoires',
     name: 'Casquette Mission',
     slug: 'casquette-mission',
-    description: 'Casquette noire six panneaux, visière incurvée, réglable.',
+    description: 'Casquette brodée aux couleurs de la mission, réglable.',
     variants: [{ size: 'Unique', priceCents: euros(24), stock: 30 }],
   },
   {
