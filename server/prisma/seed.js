@@ -128,7 +128,7 @@ const goodies = [
     category: 'accessoires',
     name: 'Mug Lever de Terre',
     slug: 'mug-lever-de-terre',
-    description: 'Mug en céramique blanche, 330 ml, compatible lave-vaisselle.',
+    description: 'Mug en céramique illustré du lever de Terre vu depuis la Lune.',
     variants: [{ size: 'Unique', priceCents: euros(16), stock: 40 }],
   },
   {
