@@ -121,7 +121,7 @@ const goodies = [
     category: 'accessoires',
     name: 'Casquette Mission',
     slug: 'casquette-mission',
-    description: 'Casquette brodée aux couleurs de la mission, réglable.',
+    description: 'Casquette noire six panneaux, visière incurvée, réglable.',
     variants: [{ size: 'Unique', priceCents: euros(24), stock: 30 }],
   },
   {
