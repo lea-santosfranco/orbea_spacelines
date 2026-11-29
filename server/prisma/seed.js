@@ -114,7 +114,7 @@ const goodies = [
     category: 'vetements',
     name: 'Sweat Horizon',
     slug: 'sweat-horizon',
-    description: "Sweat à capuche bleu nuit, imprimé de la courbe lumineuse d'une planète.",
+    description: 'Sweat à capuche bleu en molleton doux, avec poche kangourou et cordons de serrage.',
     variants: SIZES.map((size) => ({ size, priceCents: euros(59), stock: 15 })),
   },
   {
